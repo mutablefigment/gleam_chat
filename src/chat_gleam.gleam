@@ -72,7 +72,9 @@ fn initial_conn_handler(
   // Send welcome message
   process.send(
     session_subject,
-    session.SendToClient("Welcome to the chat room! Your ID: " <> user_id <> "\n"),
+    session.SendToClient(
+      "Welcome to the chat room! Your ID: " <> user_id <> "\n",
+    ),
   )
 
   // Create a selector to listen for messages from the room

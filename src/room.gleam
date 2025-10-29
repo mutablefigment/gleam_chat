@@ -51,7 +51,9 @@ fn handle_message(state: State, message: Message) -> actor.Next(State, Message) 
     }
 
     Broadcast(from_user_id, message) -> {
-      io.println("Broadcasting message from " <> from_user_id <> ": " <> message)
+      io.println(
+        "Broadcasting message from " <> from_user_id <> ": " <> message,
+      )
 
       // Format the message with the sender's ID
       let formatted_message = "[" <> from_user_id <> "] " <> message <> "\n"
@@ -59,7 +61,8 @@ fn handle_message(state: State, message: Message) -> actor.Next(State, Message) 
       // Send to all users except the sender
       dict.each(state.users, fn(user_id, subject) {
         case user_id == from_user_id {
-          True -> Nil  // Don't echo back to sender
+          True -> Nil
+          // Don't echo back to sender
           False -> process.send(subject, formatted_message)
         }
       })
@@ -76,10 +79,11 @@ fn handle_message(state: State, message: Message) -> actor.Next(State, Message) 
 }
 
 /// Helper function to broadcast a message to all users
-fn broadcast_to_all(users: Dict(String, Subject(String)), message: String) -> Nil {
-  dict.each(users, fn(_user_id, subject) {
-    process.send(subject, message)
-  })
+fn broadcast_to_all(
+  users: Dict(String, Subject(String)),
+  message: String,
+) -> Nil {
+  dict.each(users, fn(_user_id, subject) { process.send(subject, message) })
 }
 
 /// Start a new Room actor
